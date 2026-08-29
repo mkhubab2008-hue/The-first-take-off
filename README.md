@@ -2,6 +2,14 @@
 Watch The first take off :
 ## Overview
 I wanted to make small esp32c3 based qaudcopter that I could control from my Phone. I first tried to use WiFi, but the WiFi chip on my ESP wouldnt seem to work. So, I switched to BLE. The drone uses an MPU6050 as its Gyroscope.
+
+## Features
+-ESP32-C3-SUPERMINI based compact flight controller
+-Bluetooth low energy (BLE) phone controller
+-250HZ stabilization loop
+-PID based stabilization 
+-Wireless PID tuning available 
+
 ## How it works
 The Gyroscope measures the angular velocity and the desired rates of roll pitch and yaw are sent over BLE from an android app that I made using MIT app maker. The micro-controller measures the difference between the desired rates and the current rates then uses a PID loop to calculate the motor input required at each motor to correct the rotation rates in each axis. The loop has a frequency of 250hz so fresh commands are sent to the motor every 4 milliseconds.
 ## Bill of Materials
@@ -26,7 +34,8 @@ The Gyroscope measures the angular velocity and the desired rates of roll pitch 
 
 
 ## Wiring diagram
-<img width="2560" height="1809" alt="WhatsApp Image 2026-08-20 at 5 38 04 PM" src="https://github.com/user-attachments/assets/42ad7b27-c5f9-4a6a-9117-ecfe9bc163bb" />
+<img width="1280" height="720" alt="WhatsApp Image 2026-08-29 at 9 00 04 PM" src="https://github.com/user-attachments/assets/24c3bd58-6645-479a-8ef2-4c4cbb09e10e" />
+
 
 
 ## Programming
@@ -44,3 +53,19 @@ Use [Arduino IDE](https://support.arduino.cc/hc/en-us/articles/360019833020-Down
 In my opinion the only method for obtaining the right gains is just trial error; because everydrone, even if it foollows the same blueprint, will have a different COM and mass. The following guide can be quite helpful in determining the gains:-
 <img width="1600" height="412" alt="WhatsApp Image 2026-08-20 at 11 23 37 AM" src="https://github.com/user-attachments/assets/db75dc49-ebe8-4e69-a13f-405428662d1a" />
 Furthermore, I think it is also prudent to add the ability to change the PID gains wirelessly as plugging the drone in repeatedly can be quite annoying. I did this by adding a BLE characteristic to wirelessly send the commands from my phone using nrf connect.
+
+## Future Improvements
+
+- Replace the perfboard prototype with a custom PCB.
+- Improve vibration isolation for the MPU6050.
+- Implement altitude stabilization.
+- Add accelerometer-based attitude estimation.
+- Improve BLE control latency and reliability.
+- Add battery voltage monitoring.
+- Reduce overall airframe weight.
+- Implement automatic PID tuning.
+
+
+## References
+[Joop brooking](https://youtu.be/2pHdO8m6T7c?si=P6n4U9f9tGHuReG9)
+[Carbon aeronautics](https://youtu.be/fQhsgUEnV2w?si=y7ZMMh9MQxei-gJ_)
