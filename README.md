@@ -3,26 +3,27 @@ Watch The first take off :
 ## Overview
 I wanted to make small esp32c3 based qaudcopter that I could control from my Phone. I first tried to use WiFi, but the WiFi chip on my ESP wouldnt seem to work. So, I switched to BLE. The drone uses an MPU6050 as its Gyroscope.
 ## How it works
-The Gyroscope measures the rate of change of angles and the desired rates of roll pitch and yaw are sent over BLE from an android app that I made using MIT app maker. The micro-controller measures the difference between the desired rates and the current rates then uses a PID loop to calculate the motor input required at each motor to correct the rotation rates in each axis. The loop has a frequency of 250hz so fresh commands are sent to the motor every 4 milliseconds.
-## Bill of Materials (BOM)
+The Gyroscope measures the angular velocity and the desired rates of roll pitch and yaw are sent over BLE from an android app that I made using MIT app maker. The micro-controller measures the difference between the desired rates and the current rates then uses a PID loop to calculate the motor input required at each motor to correct the rotation rates in each axis. The loop has a frequency of 250hz so fresh commands are sent to the motor every 4 milliseconds.
+## Bill of Materials
 
-| Component | Description | Qty | Price (USD) | Link |
-| :--- | :--- | :--- | :--- | :--- |
-| **Microcontroller** | ESP32-C3 Super Mini Development Board | 1 | $2.21 | [AliExpress](https://www.aliexpress.com/w/wholesale-esp32-c3-super-mini.html) |
-| **IMU Sensor** | GY-521 MPU-6050 6-DOF Accelerometer/Gyroscope | 1 | $1.59 | [AliExpress](https://www.aliexpress.com/w/wholesale-gy-521-mpu6050.html) |
-| **Motors & Props** | 8520 Coreless Brushed DC Motors (CW/CCW) with Propellers | 4 | $5.81 | [AliExpress](https://www.aliexpress.com/w/wholesale-coreless-motor-8520-propeller.html) |
-| **Motor Drivers** | SI2300 N-Channel MOSFETs (SOT-23 package) | 50 | $0.99 | [AliExpress](https://www.aliexpress.com/w/wholesale-si2300.html) |
-| **Flyback Diodes** | 1N4148 Switching Diodes (SMD 1206) | 50 | $0.61 | [AliExpress](https://www.aliexpress.com/w/wholesale-switching-diode-1n4148.html) |
-| **Gate Resistors** | 200Ω Resistors (PWM current limiting) | 100 | $0.99 | [AliExpress](https://www.aliexpress.com/w/wholesale-200-ohm-1-watt-resistor.html) |
-| **Pull-down Resistors** | 10kΩ Resistors | 100 | $0.99 | [AliExpress](https://www.aliexpress.com/w/wholesale-10k-pull-up-resistor.html) |
-| **Bulk Capacitor** | 470µF 16V/25V Electrolytic Capacitor (Main battery filtering) | 4 | $1.51 | [AliExpress](https://www.aliexpress.com/w/wholesale-470uf-capacitor.html) |
-| **Capacitors** | 100µF & 10µF Assortment (Decoupling/Filtering) | 1 kit | $1.50 | [AliExpress](https://www.aliexpress.com/w/wholesale-smd-capacitor-assortment.html) |
-| **Voltage Regulator** | XC6206P332MR 3.3V LDO Voltage Regulator (SOT-23) | 20 | $1.91 | [AliExpress](https://www.aliexpress.com/item/32811070407.html) |
-| **Prototyping Board** | Double-sided Perfboard (2x8cm) | 10 | $1.20 | [AliExpress](https://www.aliexpress.com/w/wholesale-double-sided-perfboard.html) |
-| **Wiring** | 30AWG Flexible Silicone Wire Kit | 1 kit | $3.50 | [AliExpress](https://www.aliexpress.com/w/wholesale-30awg-silicone-wire-kit.html) |
-| **Battery** | 1S 3.7V 500mAh LiPo Battery | 1 | $7.00 | [AliExpress](https://www.aliexpress.com/item/1005003268560510.html) |
-| **Airframe** | 3D Printed Frame Service (SLA/Resin) | 1 | $1.00 | [JLCPCB](https://jlcpcb.com/3d-printing) |
-| **Total** | | | **$30.81** | |
+| Component                 | Description                                            | Qty | Price (USD) |                                           Link                                          |
+| :------------------------ | :----------------------------------------------------- | :-: | ----------: | :-------------------------------------------------------------------------------------: |
+| **Microcontroller**       | ESP32-C3 Super Mini Development Board                  |  1  |       $2.21 |      [AliExpress](https://www.aliexpress.com/w/wholesale-esp32-c3-super-mini.html)      |
+| **IMU Sensor**            | GY-521 MPU-6050 6-DOF Accelerometer/Gyroscope          |  1  |       $1.59 |         [AliExpress](https://www.aliexpress.com/w/wholesale-gy-521-mpu6050.html)        |
+| **Motors & Propellers**   | 8520 Coreless Brushed DC Motors with CW/CCW Propellers |  4  |       $5.81 | [AliExpress](https://www.aliexpress.com/w/wholesale-coreless-motor-8520-propeller.html) |
+| **Motor Drivers**         | SI2300 N-Channel MOSFETs (SOT-23)                      |  50 |       $0.99 |             [AliExpress](https://www.aliexpress.com/w/wholesale-si2300.html)            |
+| **Flyback Diodes**        | 1N4148 Switching Diodes                                |  50 |       $0.61 |     [AliExpress](https://www.aliexpress.com/w/wholesale-switching-diode-1n4148.html)    |
+| **Gate Resistors**        | 200 Ω Resistors                                        | 100 |       $0.99 |    [AliExpress](https://www.aliexpress.com/w/wholesale-200-ohm-1-watt-resistor.html)    |
+| **Pull-down Resistors**   | 10 kΩ Resistors                                        | 100 |       $0.99 |      [AliExpress](https://www.aliexpress.com/w/wholesale-10k-pull-up-resistor.html)     |
+| **Bulk Capacitors**       | 470 µF Electrolytic Capacitors, 16 V/25 V              |  2  |       $0.76 |        [AliExpress](https://www.aliexpress.com/w/wholesale-470uf-capacitor.html)        |
+| **Decoupling Capacitors** | 10 µF Ceramic Capacitors, 25 V X7R                     |  4  |       $1.62 |     [AliExpress](https://www.aliexpress.com/w/wholesale-10uf-ceramic-capacitor.html)    |
+| **Power Switch**          | Mini SPST ON/OFF Switch                                |  1  |       $0.42 |        [AliExpress](https://www.aliexpress.com/w/wholesale-mini-spst-switch.html)       |
+| **Prototyping Board**     | Double-sided Perfboard, 2 × 8 cm                       |  10 |       $1.20 |     [AliExpress](https://www.aliexpress.com/w/wholesale-double-sided-perfboard.html)    |
+| **Wiring**                | 30 AWG Flexible Silicone Wire Kit                      |  1  |       $3.50 |    [AliExpress](https://www.aliexpress.com/w/wholesale-30awg-silicone-wire-kit.html)    |
+| **Battery**               | 1S 3.7 V 500 mAh LiPo Battery                          |  1  |       $7.00 |           [AliExpress](https://www.aliexpress.com/item/1005003268560510.html)           |
+| **Airframe**              | 3D Printed Frame Service (SLA/Resin)                   |  1  |       $1.00 |                         [JLCPCB](https://jlcpcb.com/3d-printing)                        |
+| **Total**                 |                                                        |     |  **$28.69** |                                                                                         |
+
 
 ## Wiring diagram
 <img width="2560" height="1809" alt="WhatsApp Image 2026-08-20 at 5 38 04 PM" src="https://github.com/user-attachments/assets/42ad7b27-c5f9-4a6a-9117-ecfe9bc163bb" />
@@ -34,7 +35,8 @@ The Gyroscope measures the rate of change of angles and the desired rates of rol
 2) ESP32C3 libaries
 3) MPU6050 library
 4) BLE libraries
-
+Use [Arduino IDE](https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE) to upload the code. You dont need to worry about the libraries theyre jsut used in code and are there for techincal people. The sensor calibration supresses the zero error present in the mpu6050. The script is also inside of the final drone software file. It is of paramount importance that the drone be flat the first two seconds its turned on becuase then the gyro measures angular velocity for those two seconds and then subtracts that from all future readings so the zero error is minimized. In the code I used a low pass filter of 5hz but every motor and every frame is slightly different you may have to use a differenet one you can find the address for the low pass filter in the [Gyro Documentation](https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE). Furthermore, I added a BLE characteristic to tune the PID values over bluetooth. But, you'll have to use the nrf connect app for android. Find the drone and match the characteristic uuid with the PID uuid from the code and click up arrow to send bytes and then youd have to send the values in the following format 
+"single characteristic for axis, R, P and Y" "number for P" "number for I" "number for D" and send that in one go"
 *Customizing the P, I and D gains*:-
 
 In my opinion the only method for obtaining the right gains is just trial error; because everydrone, even if it foollows the same blueprint, will have a different COM and mass. The following guide can be quite helpful in determining the gains:-
