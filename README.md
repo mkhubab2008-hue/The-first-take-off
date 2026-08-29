@@ -35,6 +35,8 @@ The Gyroscope measures the angular velocity and the desired rates of roll pitch 
 2) ESP32C3 libaries
 3) MPU6050 library
 4) BLE libraries
+
+   
 Use [Arduino IDE](https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE) to upload the code. You dont need to worry about the libraries theyre jsut used in code and are there for techincal people. The sensor calibration supresses the zero error present in the mpu6050. The script is also inside of the final drone software file. It is of paramount importance that the drone be flat the first two seconds its turned on becuase then the gyro measures angular velocity for those two seconds and then subtracts that from all future readings so the zero error is minimized. In the code I used a low pass filter of 5hz but every motor and every frame is slightly different you may have to use a differenet one you can find the address for the low pass filter in the [Gyro Documentation](https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE). Furthermore, I added a BLE characteristic to tune the PID values over bluetooth. But, you'll have to use the nrf connect app for android. Find the drone and match the characteristic uuid with the PID uuid from the code and click up arrow to send bytes and then youd have to send the values in the following format 
 "single characteristic for axis, R, P and Y" "number for P" "number for I" "number for D" and send that in one go"
 *Customizing the P, I and D gains*:-
