@@ -240,52 +240,60 @@ LoopTimer=micros();
 }
 
 void loop() {
-  
-  if (micros()-LoopTimer>=400){
-    currentTime=micros();
+  if (micros() - LoopTimer >= 400) {
+    currentTime = micros();
     timeElapsed = (currentTime - prevTime) / 1000000.0;
-    LoopTimer=micros();
-  gyro_signal();
-  RollRate = Rateroll - (sum1/2000);
-  PitchRate = Ratepitch - (sum2/2000);
-  YawRate = Rateyaw - (sum3/2000);
-  ErrorRateRoll=DesiredRateRoll-RollRate;
-  ErrorRatePitch=DesiredRatePitch-PitchRate;
-  ErrorRateYaw=DesiredRateYaw-YawRate;
-  pid_equation(ErrorRateRoll, PRateRoll, IRateRoll, DRateRoll, PrevErrorRateRoll, PrevItermRateRoll);
-  InputRoll=PIDReturn[0];
-  PrevErrorRateRoll=PIDReturn[1];
-  PrevItermRateRoll=PIDReturn[2];
-  pid_equation(ErrorRatePitch, PRatePitch, IRatePitch, DRatePitch, PrevErrorRatePitch, PrevItermRatePitch);
-  InputPitch=PIDReturn[0];
-  PrevErrorRatePitch=PIDReturn[1];
-  PrevItermRatePitch=PIDReturn[2];
-  pid_equation(ErrorRateYaw, PRateYaw, IRateYaw, DRateYaw, PrevErrorRateYaw, PrevItermRateYaw);
-  InputYaw=PIDReturn[0];
-  PrevErrorRateYaw=PIDReturn[1];
-  PrevItermRateYaw=PIDReturn[2];
-  InputThrottle=throttle_value*4.0;
-  MotorInput1=InputThrottle-InputRoll-InputPitch-InputYaw;
-  MotorInput2=InputThrottle-InputRoll+InputPitch+InputYaw;
-  MotorInput3=InputThrottle+InputRoll+InputPitch-InputYaw;
-  MotorInput4=InputThrottle+InputRoll-InputPitch+InputYaw;
-  MotorInput1=constrain(MotorInput1, 0, 1023);
-  MotorInput2=constrain(MotorInput2, 0, 1023);
-  MotorInput3=constrain(MotorInput3, 0, 1023);
-  MotorInput4=constrain(MotorInput4, 0, 1023);
-if(throttle_value<15){
-  MotorInput1=0;
-  MotorInput2=0;
-  MotorInput3=0;
-  MotorInput4=0;
+    if (timeElapsed <= 0.0) {
+      timeElapsed = 0.004;
+    }
+    prevTime = currentTime;
+    LoopTimer = micros();
 
-}
-analogWrite(MOTOR1, MotorInput1);
-analogWrite(MOTOR2, MotorInput2);
-analogWrite(MOTOR3, MotorInput3);
-analogWrite(MOTOR4, MotorInput4);
+    gyro_signal();
+    RollRate = Rateroll - (sum1 / 2000);
+    PitchRate = Ratepitch - (sum2 / 2000);
+    YawRate = Rateyaw - (sum3 / 2000);
 
-prevTime=currentTime;
+    ErrorRateRoll = DesiredRateRoll - RollRate;
+    ErrorRatePitch = DesiredRatePitch - PitchRate;
+    ErrorRateYaw = DesiredRateYaw - YawRate;
+
+    pid_equation(ErrorRateRoll, PRateRoll, IRateRoll, DRateRoll, PrevErrorRateRoll, PrevItermRateRoll);
+    InputRoll = PIDReturn[0];
+    PrevErrorRateRoll = PIDReturn[1];
+    PrevItermRateRoll = PIDReturn[2];
+
+    pid_equation(ErrorRatePitch, PRatePitch, IRatePitch, DRatePitch, PrevErrorRatePitch, PrevItermRatePitch);
+    InputPitch = PIDReturn[0];
+    PrevErrorRatePitch = PIDReturn[1];
+    PrevItermRatePitch = PIDReturn[2];
+
+    pid_equation(ErrorRateYaw, PRateYaw, IRateYaw, DRateYaw, PrevErrorRateYaw, PrevItermRateYaw);
+    InputYaw = PIDReturn[0];
+    PrevErrorRateYaw = PIDReturn[1];
+    PrevItermRateYaw = PIDReturn[2];
+
+    InputThrottle = throttle_value * 4.0;
+    MotorInput1 = InputThrottle - InputRoll - InputPitch - InputYaw;
+    MotorInput2 = InputThrottle - InputRoll + InputPitch + InputYaw;
+    MotorInput3 = InputThrottle + InputRoll + InputPitch - InputYaw;
+    MotorInput4 = InputThrottle + InputRoll - InputPitch + InputYaw;
+
+    MotorInput1 = constrain(MotorInput1, 0, 1023);
+    MotorInput2 = constrain(MotorInput2, 0, 1023);
+    MotorInput3 = constrain(MotorInput3, 0, 1023);
+    MotorInput4 = constrain(MotorInput4, 0, 1023);
+
+    if (throttle_value < 15) {
+      MotorInput1 = 0;
+      MotorInput2 = 0;
+      MotorInput3 = 0;
+      MotorInput4 = 0;
+    }
+
+    analogWrite(MOTOR1, MotorInput1);
+    analogWrite(MOTOR2, MotorInput2);
+    analogWrite(MOTOR3, MotorInput3);
+    analogWrite(MOTOR4, MotorInput4);
   }
-
 }
