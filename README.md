@@ -54,6 +54,49 @@ In my opinion the only method for obtaining the right gains is just trial error;
 <img width="1600" height="412" alt="WhatsApp Image 2026-08-20 at 11 23 37 AM" src="https://github.com/user-attachments/assets/db75dc49-ebe8-4e69-a13f-405428662d1a" />
 Furthermore, I think it is also prudent to add the ability to change the PID gains wirelessly as plugging the drone in repeatedly can be quite annoying. I did this by adding a BLE characteristic to wirelessly send the commands from my phone using nrf connect.
 
+## Local software tests (no hardware upload required)
+
+This project now includes a small host-side controller test suite that checks the flight-control logic without uploading to the ESP32 or running the drone on hardware.
+
+### Files
+- `tests/test_controller_logic.py` contains the test cases
+- `flight_controller_logic.py` contains the pure controller math used by the tests
+
+### Run the tests
+From the project root:
+
+```bash
+cd /workspaces/The-first-take-off
+python3 -m unittest discover -s tests -v
+```
+
+### Expected output
+A successful run should look like this:
+
+```text
+test_controller_maintains_sane_state_after_multiple_cycles ... ok
+test_pid_uses_positive_dt ... ok
+test_roll_step_response_remains_bounded ... ok
+test_zero_desired_rates_keep_motors_bounded ... ok
+
+--------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+```
+
+These tests check the main things that can cause a flip during takeoff:
+- the PID code rejects invalid or zero timing values
+- a zero desired-rate state stays bounded and does not command unexpected motor power
+- a roll step response remains within valid motor limits
+- repeated cycles do not drift into invalid motor output values
+
+### Why this matters
+
+The project was previously using a stale PID time step because `prevTime` was never updated in the control loop. That bug can make the controller act like it is operating with the wrong `dt`, which is exactly the sort of issue that makes a drone flip immediately.
+
+The host-side tests are meant to catch this logic issue before any hardware upload is attempted.
+
 ## Future Improvements
 
 - Replace the perfboard prototype with a custom PCB.
